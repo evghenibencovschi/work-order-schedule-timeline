@@ -1,0 +1,158 @@
+@import 'styles/bootstrap-partial';
+@import 'styles/variables';
+@import "@ng-select/ng-select/themes/default.theme.css";
+
+:root {
+  // Status (legacy names kept for component compatibility)
+  --status-open-bg:            #{$status-open-bg};
+  --status-open-border:        #{$status-open-border};
+  --status-open-dot:           #{$status-open-dot};
+
+  --status-in-progress-bg:     #{$status-in-progress-bg};
+  --status-in-progress-border: #{$status-in-progress-border};
+  --status-in-progress-dot:    #{$status-in-progress-dot};
+
+  --status-complete-bg:        #{$status-complete-bg};
+  --status-complete-border:    #{$status-complete-border};
+  --status-complete-dot:       #{$status-complete-dot};
+
+  --status-blocked-bg:         #{$status-blocked-bg};
+  --status-blocked-border:     #{$status-blocked-border};
+  --status-blocked-dot:        #{$status-blocked-dot};
+
+  // Core palette
+  --color-accent:              #{$color-accent};
+  --color-error:               #{$color-error};
+  --color-border:              #{$color-border};
+  --color-bg-page:             #{$color-bg-page};
+  --color-bg-white:            #{$color-bg-white};
+  --color-text-primary:        #{$color-text-primary};
+  --color-text-secondary:      #{$color-text-secondary};
+
+  // Sketch-exact tokens
+  --color-brand:               #{$color-brand-primary};
+  --color-today:               #{$color-brand-blue};
+  --color-dark:                #{$color-dark};
+  --color-heading:             #{$color-heading};
+  --color-secondary:           #{$color-secondary};
+  --color-bg-hover:            #{$color-bg-hover};
+  --btn-primary-bg:            #{$btn-primary-bg};
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: $font-base;
+}
+
+// ── ng-select (Sketch-exact) ─────────────────────────────────────────
+.ng-select .ng-select-container {
+  height: 38px !important;
+  min-height: 38px !important;
+  border: 1px solid #d8dceb !important;
+  border-radius: 5px !important;
+  font-family: "Circular-Std", sans-serif;
+  font-size: 14px;
+  color: #030929;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.10) !important;
+}
+.ng-select.ng-select-focused:not(.timescale-select) .ng-select-container {
+  border-color: #5659ff !important;
+  box-shadow: 0 0 0 3px rgba(86, 89, 255, 0.12) !important;
+}
+.ng-select .ng-dropdown-panel {
+  border: 1px solid rgba(104, 113, 150, 0.1) !important;
+  border-radius: 5px !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08) !important;
+}
+.ng-select .ng-option {
+  height: 28px;
+  line-height: 28px;
+  padding: 0 12px !important;
+  font-family: "Circular-Std", sans-serif;
+  font-size: 14px !important;
+  color: #2f3059 !important;
+}
+.ng-select .ng-option.ng-option-selected,
+.ng-select .ng-option.ng-option-selected.ng-option-marked {
+  background: #d8dceb !important;
+  color: #2f3059 !important;
+}
+.ng-select .ng-option.ng-option-marked {
+  background: #f1f3f8 !important;
+}
+
+// ── ngb-datepicker (Sketch-exact) ────────────────────────────────────
+ngb-datepicker {
+  border: 1px solid #d8dceb !important;
+  border-radius: 8px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.10) !important;
+  font-family: "Circular-Std", sans-serif !important;
+  overflow: hidden;
+}
+.ngb-dp-header {
+  background: #f7f9fc !important;
+  border-bottom: 1px solid #e6ebf0 !important;
+  padding: 8px !important;
+}
+.ngb-dp-day .btn-light {
+  border-radius: 5px !important;
+  font-size: 13px !important;
+  color: #030929 !important;
+}
+.ngb-dp-day .btn-primary {
+  background: #5659ff !important;
+  border-color: #5659ff !important;
+  color: #ffffff !important;
+}
+.ngb-dp-weekday {
+  font-size: 12px !important;
+  color: #687196 !important;
+  font-style: normal !important;
+}
+.ngb-dp-month-name {
+  font-family: "Circular-Std", sans-serif !important;
+  font-size: 14px !important;
+  color: #2f3059 !important;
+}
+
+// ── Work-order bar context menu (rendered in body via container="body") ─
+.dropdown-menu {
+  padding: 4px 0;
+  min-width: 120px;
+  background: #ffffff;
+  border: 1px solid #e6ebf0;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.10);
+  margin-top: 4px;
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 14px;
+  font-family: "Circular-Std", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: #2f3059;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+
+  &:hover,
+  &:focus {
+    background: #eef0ff;
+    color: #2f3059;
+  }
+
+  &:active {
+    background: #d8dcff;
+    color: #2f3059;
+  }
+}
+

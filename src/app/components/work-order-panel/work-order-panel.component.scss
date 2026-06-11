@@ -1,0 +1,229 @@
+@import 'styles/variables';
+
+:host {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: $panel-width; // 591px
+  height: 100vh;
+  z-index: 200;
+  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.08);
+}
+
+.panel-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: $color-bg-white;
+  overflow-y: auto;
+}
+
+// ── Header ───────────────────────────────────────────────────────────
+.panel-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 20px 24px 16px;
+  flex-shrink: 0;
+  gap: 16px;
+}
+
+.panel-header-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.panel-title {
+  margin: 0;
+  font-family: $font-base;
+  font-size: 20px;
+  font-weight: 500; // CircularStd-Medium
+  color: $color-heading; // #2f3059
+  line-height: 1.2;
+}
+
+.panel-subtitle {
+  margin: 0;
+  font-family: $font-base;
+  font-size: 16px;
+  font-weight: 400; // CircularStd-Book
+  color: $color-secondary; // #687196
+  line-height: 1.4;
+}
+
+.panel-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+// ── Divider ───────────────────────────────────────────────────────────
+.panel-divider {
+  height: 1px;
+  background: $color-border; // #e6ebf0
+  flex-shrink: 0;
+}
+
+// ── Form ──────────────────────────────────────────────────────────────
+.panel-form {
+  flex: 1;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-label {
+  font-family: $font-base;
+  font-size: 14px;
+  font-weight: 400;
+  color: $color-secondary; // #687196
+}
+
+.req {
+  color: $color-error;
+}
+
+.form-input {
+  width: 100%;
+  height: $field-input-height; // 38px
+  padding: 0 9px;
+  border: 1px solid $field-input-border; // #d8dceb
+  border-radius: $field-input-radius; // 5px
+  font-family: $font-base;
+  font-size: 14px;
+  color: $color-dark;
+  background: $field-input-bg;
+  outline: none;
+  box-sizing: border-box;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.10);
+
+  &:focus {
+    border-color: $color-brand-blue;
+    box-shadow: 0 0 0 3px rgba(86, 89, 255, 0.12);
+  }
+
+  &[readonly] {
+    cursor: pointer;
+  }
+}
+
+// ── Shared dropdown overrides (work-center + status) ─────────────────
+.wc-select,
+.status-select {
+  ::ng-deep .ng-dropdown-panel {
+    margin-top: 4px;
+    border: 1px solid $color-border !important;
+    border-radius: 8px !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.10) !important;
+    overflow: hidden;
+  }
+
+  ::ng-deep .ng-option {
+    height: 32px !important;
+    line-height: 32px !important;
+    padding: 0 14px !important;
+    font-family: $font-base !important;
+    font-size: 14px !important;
+    color: $color-heading !important;
+
+    &.ng-option-selected,
+    &.ng-option-selected.ng-option-marked {
+      background: transparent !important;
+      color: $color-brand-primary !important;
+      font-weight: 500 !important;
+    }
+
+    &.ng-option-marked:not(.ng-option-selected) {
+      background: $color-bg-hover !important;
+      color: $color-heading !important;
+    }
+  }
+}
+
+// ── Status badge in dropdown ──────────────────────────────────────────
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  height: $badge-height;
+  border-radius: $badge-border-radius;
+  padding: 0 8px;
+  font-family: $font-base;
+  font-size: 14px;
+  font-weight: 400;
+  white-space: nowrap;
+
+  &.status-open {
+    background: $status-open-badge-bg;
+    border: 1px solid $status-open-badge-border;
+    color: $status-open-badge-text;
+  }
+  &.status-in_progress {
+    background: $status-in-progress-badge-bg;
+    color: $status-in-progress-badge-text;
+  }
+  &.status-complete {
+    background: $status-complete-badge-bg;
+    color: $status-complete-badge-text;
+  }
+  &.status-blocked {
+    background: $status-blocked-badge-bg;
+    color: $status-blocked-badge-text;
+  }
+}
+
+.field-error {
+  font-size: 12px;
+  color: $color-error;
+}
+
+.overlap-error {
+  padding: 10px 12px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 5px;
+}
+
+// ── Buttons ───────────────────────────────────────────────────────────
+.btn-primary {
+  height: $btn-height; // 32px
+  padding: 0 16px;
+  background: $btn-primary-bg; // #5659ff
+  color: $btn-primary-text; // #ffffff
+  border: 1px solid $btn-primary-bg;
+  border-radius: $btn-radius; // 7px
+  font-family: $font-base;
+  font-size: 15px;
+  font-weight: 400;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.10);
+
+  &:hover { filter: brightness(0.92); }
+}
+
+.btn-secondary {
+  height: $btn-height; // 32px
+  padding: 0 16px;
+  background: $color-bg-white;
+  color: $btn-secondary-text; // #2f3059
+  border: 1px solid $color-border;
+  border-radius: $btn-radius; // 7px
+  font-family: $font-base;
+  font-size: 15px;
+  font-weight: 400;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.10);
+
+  &:hover { background: $color-bg-page; }
+}

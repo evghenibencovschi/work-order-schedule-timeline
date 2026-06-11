@@ -1,0 +1,88 @@
+<div class="panel-inner">
+
+  <div class="panel-header">
+    <div class="panel-header-text">
+      <h2 class="panel-title">Work Order Details</h2>
+      <p class="panel-subtitle">Specify the dates, name and status for the work order.</p>
+    </div>
+    <div class="panel-header-actions">
+      <button type="button" class="btn-secondary" (click)="cancel.emit()">Cancel</button>
+      <button type="button" class="btn-primary" (click)="onSubmit()">
+        {{ mode === 'create' ? 'Create' : 'Save' }}
+      </button>
+    </div>
+  </div>
+
+  <div class="panel-divider"></div>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="panel-form" novalidate>
+
+    <div class="form-group">
+      <label class="form-label">Work Order Name <span class="req">*</span></label>
+      <input type="text" class="form-input" formControlName="name" placeholder="Work order name">
+      <span class="field-error"
+            *ngIf="form.controls.name.invalid && form.controls.name.touched">
+        Name is required
+      </span>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Work Center <span class="req">*</span></label>
+      <ng-select
+        class="wc-select"
+        [items]="workCenters"
+        bindLabel="data.name"
+        bindValue="docId"
+        formControlName="workCenterId"
+        [clearable]="false"
+        placeholder="Select work center">
+      </ng-select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Status</label>
+      <ng-select
+        class="status-select"
+        [items]="statusOptions"
+        bindLabel="label"
+        bindValue="value"
+        formControlName="status"
+        [clearable]="false">
+        <ng-template ng-label-tmp let-item="item">
+          <span class="status-badge status-{{item.value}}">{{ item.label }}</span>
+        </ng-template>
+      </ng-select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Start Date <span class="req">*</span></label>
+      <input type="text" class="form-input"
+             formControlName="startDate"
+             ngbDatepicker
+             #startDp="ngbDatepicker"
+             container="body"
+             (click)="startDp.open()"
+             readonly>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">End Date <span class="req">*</span></label>
+      <input type="text" class="form-input"
+             formControlName="endDate"
+             ngbDatepicker
+             #endDp="ngbDatepicker"
+             container="body"
+             (click)="endDp.open()"
+             readonly>
+      <span class="field-error"
+            *ngIf="form.errors?.['endBeforeStart'] && form.touched">
+        End date must be after start date
+      </span>
+    </div>
+
+    <div class="field-error overlap-error" *ngIf="form.errors?.['overlap'] && form.touched">
+      Overlaps with an existing order in this work center.
+    </div>
+
+  </form>
+</div>

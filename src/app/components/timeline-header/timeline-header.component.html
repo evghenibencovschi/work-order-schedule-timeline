@@ -1,0 +1,9 @@
+<div class="timeline-header">
+  <div class="header-col"
+       *ngFor="let col of geometry.columns"
+       [class.is-current]="col.isToday"
+       [style.width.px]="colWidthPx(col)">
+    <span class="col-current-badge" *ngIf="col.isToday">{{ indicatorLabel }}</span>
+    <span class="col-label">{{ col | timelineDate: scale }}</span>
+  </div>
+</div>

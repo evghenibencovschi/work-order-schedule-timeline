@@ -1,0 +1,80 @@
+<div class="schedule-page">
+
+  <!-- Navbar: h=50px, NAOLOGIC logo left -->
+  <header class="schedule-navbar">
+    <div class="navbar-logo">
+      <img class="navbar-logo-img" src="assets/logo.png" alt="NAOLOGIC">
+    </div>
+  </header>
+
+  <!-- Page header: "Work Orders" title, then timescale controls below -->
+  <div class="schedule-page-header">
+    <h1 class="page-title">Work Orders</h1>
+    <div class="page-controls">
+      <app-timescale-selector
+        [value]="scale"
+        (scaleChange)="onScaleChange($event)"
+        (today)="scrollToToday()">
+      </app-timescale-selector>
+    </div>
+  </div>
+
+  <!-- Timeline scroll area -->
+  <div class="schedule-scroll" #scrollContainer (scroll)="onScroll()">
+
+    <div class="schedule-header-row">
+      <div class="center-col sticky-left header-cell">Work Center</div>
+      <div class="timeline-header-area" [style.width.px]="geometry.totalWidth">
+        <app-timeline-header [geometry]="geometry" [scale]="scale"></app-timeline-header>
+      </div>
+    </div>
+
+    <ng-container>
+      <div class="schedule-row"
+           [class.schedule-row--first]="i === 0"
+           *ngFor="let center of workCenters; let i = index">
+        <div class="center-col sticky-left">{{ center.data.name }}</div>
+        <div class="timeline-row-area"
+             [style.width.px]="geometry.totalWidth"
+             [attr.data-center-id]="center.docId"
+             (click)="onTimelineClick($event, center.docId)">
+          <div class="col-divider" *ngFor="let col of geometry.columns" [style.width.px]="colWidthPx(col)"></div>
+          <div class="today-line" [style.left.px]="todayLineLeft"></div>
+          <div *ngIf="hoveredCenterId === center.docId && ghostBar"
+               class="ghost-wrap"
+               [style.left.px]="ghostBar!.left"
+               [style.width.px]="ghostBar!.width">
+            <span class="ghost-label">Click to add dates</span>
+            <div class="ghost-bar"></div>
+          </div>
+          <app-work-order-bar
+            *ngFor="let order of ordersForCenter(center.docId); trackBy: trackByOrderId"
+            [order]="order"
+            [geometry]="geometry"
+            (edit)="onBarEdit($event)"
+            (delete)="onBarDelete($event)">
+          </app-work-order-bar>
+        </div>
+      </div>
+    </ng-container>
+
+    <div class="schedule-filler">
+      <div class="sticky-left filler-left"></div>
+      <div class="timeline-filler-area" [style.width.px]="geometry.totalWidth">
+        <div class="col-divider" *ngFor="let col of geometry.columns" [style.width.px]="colWidthPx(col)"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="panel-backdrop" *ngIf="panelOpen" (click)="closePanel()"></div>
+  <app-work-order-panel
+    *ngIf="panelOpen"
+    [mode]="panelMode"
+    [context]="panelContext"
+    [editOrder]="editingOrder"
+    (save)="onPanelSave($event)"
+    (cancel)="closePanel()">
+  </app-work-order-panel>
+
+</div>

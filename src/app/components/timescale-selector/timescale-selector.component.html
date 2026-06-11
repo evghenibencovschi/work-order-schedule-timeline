@@ -1,0 +1,17 @@
+<ng-select
+  class="timescale-select"
+  [items]="options"
+  bindLabel="label"
+  bindValue="value"
+  [ngModel]="value"
+  (ngModelChange)="select($event)"
+  [clearable]="false"
+  [searchable]="false"
+  [dropdownPosition]="'bottom'">
+  <ng-template ng-label-tmp let-item="item">
+    <span class="ts-static-label">Timescale</span>
+    <span class="ts-selected-value">{{ item?.label }}</span>
+  </ng-template>
+</ng-select>
+
+<button class="today-btn" (click)="today.emit()">Today</button>

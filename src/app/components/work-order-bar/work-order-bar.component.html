@@ -1,0 +1,16 @@
+<div class="bar status-{{ order.data.status }}"
+     [style.left.px]="pos.left"
+     [style.width.px]="pos.width">
+  <span class="bar-name">{{ order.data.name }}</span>
+  <span class="bar-badge">{{ statusLabel }}</span>
+  <div ngbDropdown container="body" (click)="$event.stopPropagation()">
+    <button ngbDropdownToggle class="bar-menu-btn" title="Options">
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    </button>
+    <div ngbDropdownMenu>
+      <button ngbDropdownItem (click)="edit.emit(order)">Edit</button>
+      <button ngbDropdownItem (click)="delete.emit(order.docId)">Delete</button>
+    </div>
+  </div>
+</div>
+

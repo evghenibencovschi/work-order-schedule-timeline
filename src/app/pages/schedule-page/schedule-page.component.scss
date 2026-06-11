@@ -1,0 +1,253 @@
+@import 'styles/variables';
+
+// ── Layout constants ─────────────────────────────────────────────────
+$center-col-width: 382px;   // Sketch exact
+$row-height:       48px;
+$header-height:    33px;    // Sketch exact (date row y=204→237)
+
+// ── Page shell ───────────────────────────────────────────────────────
+.schedule-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  background: $color-bg-white;
+  padding-left: 102px;
+}
+
+// ── Navbar ───────────────────────────────────────────────────────────
+.schedule-navbar {
+  height: $navbar-height; // 50px
+  background: $color-bg-white;
+  display: flex;
+  align-items: center;
+  padding-right: 24px;
+  flex-shrink: 0;
+  z-index: 30;
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-logo-img {
+  height: 10px;
+  width: auto;
+  display: block;
+}
+
+// ── Page header ──────────────────────────────────────────────────────
+// Sketch: navbar ends y=50, timeline header starts y=204 → 154px total
+// Title block ~80px (padding 28 + title 24px + gap) + controls block ~74px
+.schedule-page-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 28px 24px 0 0;
+  background: $color-bg-white;
+  border-bottom: 1px solid $color-border;
+  flex-shrink: 0;
+}
+
+.page-title {
+  margin: 0 0 16px;
+  font-family: $font-base;
+  font-size: 24px;
+  font-weight: 500; // CircularStd-Medium
+  color: $color-dark; // #030929
+  line-height: 1;
+}
+
+.page-controls {
+  padding-bottom: 16px;
+}
+
+// ── Timeline scroll ───────────────────────────────────────────────────
+.schedule-scroll {
+  flex: 1;
+  overflow-x: auto;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+// ── Header row + data rows ───────────────────────────────────────────
+.schedule-header-row,
+.schedule-row {
+  display: flex;
+  min-width: max-content;
+}
+
+.schedule-header-row {
+  height: $header-height; // 33px
+  border-bottom: 1px solid $color-border;
+  background: $color-bg-white;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.schedule-row.schedule-row--first {
+  height: 60px;
+  --bar-top-offset: #{$bar-top-offset + 12px};
+
+  .timeline-row-area {
+    height: 60px;
+  }
+
+  .center-col {
+    padding-top: 16px;
+    z-index: 100;
+  }
+}
+
+.schedule-row {
+  height: $row-height; // 48px
+  background: $color-bg-white;
+
+  &:hover {
+    background: $color-bg-hover;
+
+    > .sticky-left {
+      background: rgba(250, 251, 253, 1);
+    }
+
+    > .timeline-row-area {
+      background: $color-bg-hover;
+    }
+  }
+}
+
+// ── Left sticky column ───────────────────────────────────────────────
+.sticky-left {
+  position: sticky;
+  left: 0;
+  z-index: 10;
+  width: $center-col-width;
+  min-width: $center-col-width;
+  flex-shrink: 0;
+  background: $color-bg-white;
+  border-left: 1px solid $color-border;
+  border-right: 1px solid $color-border;
+}
+
+.schedule-row .sticky-left {
+  border-bottom: 1px solid $color-border;
+}
+
+.center-col {
+  display: flex;
+  align-items: center;
+  padding-left: 31px;
+  font-family: $font-base;
+  font-size: 14px;
+  font-weight: 400;
+  color: $color-dark; // #030929
+  white-space: nowrap;
+}
+
+.header-cell {
+  font-size: 14px;
+  font-weight: 400;
+  color: $color-secondary; // #687196
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+// ── Timeline areas ───────────────────────────────────────────────────
+.timeline-header-area,
+.timeline-row-area {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.timeline-row-area {
+  height: $row-height;
+  overflow: visible;
+  display: flex;
+  align-items: stretch;
+  background: $color-bg-page;
+  cursor: pointer;
+}
+
+// ── Column dividers (vertical grid lines) ────────────────────────────
+.col-divider {
+  flex-shrink: 0;
+  height: 100%;
+  border-right: 1px solid $color-border;
+  box-sizing: border-box;
+}
+
+// ── Filler row (expands to fill remaining viewport height) ────────────
+.schedule-filler {
+  flex: 1;
+  display: flex;
+  min-width: max-content;
+  min-height: 60px;
+}
+
+.timeline-filler-area {
+  display: flex;
+  flex-shrink: 0;
+  height: 100%;
+  background: $color-bg-page;
+}
+
+// ── Ghost-bar "Click to add dates" ───────────────────────────────────
+.ghost-wrap {
+  position: absolute;
+  top: var(--bar-top-offset, #{$bar-top-offset});
+  height: $bar-height;
+  pointer-events: none;
+  z-index: 25;
+  overflow: visible;
+}
+
+.ghost-bar {
+  width: 100%;
+  height: 100%;
+  background: rgba(101, 112, 255, 0.1);
+  border: 1px solid rgba(195, 199, 255, 1);
+  border-radius: 8px;
+}
+
+.ghost-label {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: 4px;
+  width: 130px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(104, 113, 150, 1);
+  border-radius: 8px;
+  box-shadow: 0 2px 4px -2px rgba(200, 207, 233, 1), 0 0 16px -8px rgba(230, 235, 240, 1);
+  font-family: $font-base;
+  font-size: 11px;
+  font-weight: 400;
+  color: #fff;
+  white-space: nowrap;
+}
+
+// ── Today line ───────────────────────────────────────────────────────
+.today-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: $color-current-month-bg; // #d4d7ff — matches badge
+  pointer-events: none;
+  z-index: 0; // bars appear on top
+}
+
+// ── Panel backdrop ───────────────────────────────────────────────────
+.panel-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(247, 249, 252, 0.5); // #f7f9fc α=0.5
+  z-index: 199;
+}

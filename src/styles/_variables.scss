@@ -1,0 +1,88 @@
+// ── Status Colors (exact from Sketch) ────────────────────────────────
+$status-open-bar-bg:        #f2feff;
+$status-open-bar-border:    #cefbff;
+$status-open-badge-bg:      #e4fdff;
+$status-open-badge-border:  #cefbff;
+$status-open-badge-text:    #00b0bf;
+
+$status-in-progress-bar-bg:     #edeeff;
+$status-in-progress-bar-border: #dee0ff;
+$status-in-progress-badge-bg:   #d6d8ff;
+$status-in-progress-badge-text: #3e40db;
+
+$status-complete-bar-bg:     #f8fff3;
+$status-complete-bar-border: #d1fab3;
+$status-complete-badge-bg:   #e1ffcc;
+$status-complete-badge-text: #08a268;
+
+$status-blocked-bar-bg:     #fffcf1;
+$status-blocked-bar-border: #fff5cf;
+$status-blocked-badge-bg:   #fceeb5;
+$status-blocked-badge-text: #b13600;
+
+// ── Layout (exact from Sketch) ───────────────────────────────────────
+$navbar-height:       50px;
+$center-col-width:    382px;
+$table-header-height: 33px;
+$row-height:          48px;
+$panel-width:         591px;
+
+// ── Bar (exact from Sketch) ──────────────────────────────────────────
+$bar-height:          38px;
+$bar-top-offset:      5px;
+$bar-border-radius:   8px;
+$badge-height:        22px;
+$badge-border-radius: 5px;
+
+// ── Colors (exact from Sketch) ───────────────────────────────────────
+$color-brand-primary:   #3e40db;
+$color-brand-blue:      #5659ff;
+$color-dark:            #030929;
+$color-heading:         #2f3059;
+$color-secondary:       #687196;
+$color-border:          #e6ebf0;
+$color-bg-page:         #f7f9fc;
+$color-bg-white:        #ffffff;
+$color-bg-hover:        #eef0ff;
+$color-current-month-bg:   #d4d7ff;
+$color-current-month-text: #3e40db;
+
+$color-accent:  #5659ff;
+$color-error:   #ef4444;
+
+// ── Buttons (exact from Sketch) ──────────────────────────────────────
+$btn-primary-bg:     #5659ff;
+$btn-primary-text:   #ffffff;
+$btn-radius:         7px;
+$btn-height:         32px;
+$btn-secondary-text: #2f3059;
+
+// ── Form Field (exact from Sketch) ───────────────────────────────────
+$field-input-bg:        #ffffff;
+$field-input-border:    #d8dceb;
+$field-input-radius:    5px;
+$field-input-height:    38px;
+
+// ── Typography ───────────────────────────────────────────────────────
+$font-base: "Circular-Std", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+// ── Legacy aliases (backwards compat with styles.scss :root block) ───
+$color-bg-white:        #ffffff;
+$color-text-primary:    $color-dark;
+$color-text-secondary:  $color-secondary;
+
+$status-open-bg:            $status-open-bar-bg;
+$status-open-border:        $status-open-bar-border;
+$status-open-dot:           $status-open-badge-text;
+
+$status-in-progress-bg:     $status-in-progress-bar-bg;
+$status-in-progress-border: $status-in-progress-bar-border;
+$status-in-progress-dot:    $status-in-progress-badge-text;
+
+$status-complete-bg:        $status-complete-bar-bg;
+$status-complete-border:    $status-complete-bar-border;
+$status-complete-dot:       $status-complete-badge-text;
+
+$status-blocked-bg:         $status-blocked-bar-bg;
+$status-blocked-border:     $status-blocked-bar-border;
+$status-blocked-dot:        $status-blocked-badge-text;

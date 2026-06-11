@@ -1,0 +1,117 @@
+@import 'styles/variables';
+
+:host { display: contents; }
+
+.bar {
+  position: absolute;
+  top: var(--bar-top-offset, #{$bar-top-offset});
+  height: $bar-height;        // 38px
+  min-width: 4px;
+  border-radius: $bar-border-radius; // 8px
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  gap: 8px;
+  cursor: pointer;
+  overflow: hidden;
+  border-width: 1px;
+  border-style: solid;
+  transition: filter 0.12s;
+
+  &:hover { filter: brightness(0.96); }
+
+  &.status-open {
+    background: $status-open-bar-bg;
+    border-color: $status-open-bar-border;
+  }
+  &.status-in_progress {
+    background: $status-in-progress-bar-bg;
+    border-color: $status-in-progress-bar-border;
+  }
+  &.status-complete {
+    background: $status-complete-bar-bg;
+    border-color: $status-complete-bar-border;
+  }
+  &.status-blocked {
+    background: $status-blocked-bar-bg;
+    border-color: $status-blocked-bar-border;
+  }
+}
+
+.bar-name {
+  flex: 1;
+  font-family: $font-base;
+  font-size: 14px;
+  font-weight: 400; // CircularStd-Book
+  color: $color-dark; // #030929
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.bar-badge {
+  flex-shrink: 0;
+  height: $badge-height;           // 22px
+  border-radius: $badge-border-radius; // 5px
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  font-family: $font-base;
+  font-size: 14px;
+  font-weight: 400; // CircularStd-Book
+  white-space: nowrap;
+
+  .status-open & {
+    background: $status-open-badge-bg;
+    border: 1px solid $status-open-badge-border;
+    color: $status-open-badge-text;
+  }
+  .status-in_progress & {
+    background: $status-in-progress-badge-bg;
+    color: $status-in-progress-badge-text;
+  }
+  .status-complete & {
+    background: $status-complete-badge-bg;
+    color: $status-complete-badge-text;
+  }
+  .status-blocked & {
+    background: $status-blocked-badge-bg;
+    color: $status-blocked-badge-text;
+  }
+}
+
+.bar-menu-btn {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: #f1f3f8;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s;
+
+  &::after { display: none; }
+
+  &:hover { background: $color-border; }
+}
+
+.bar:hover .bar-menu-btn,
+.bar-menu-btn:focus,
+.bar-menu-btn[aria-expanded="true"] {
+  opacity: 1;
+}
+
+.dot {
+  display: block;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: $color-heading; // #2f3059
+}

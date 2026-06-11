@@ -1,0 +1,139 @@
+@import 'styles/variables';
+
+:host {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.today-btn {
+  height: 25px;
+  padding: 0 12px;
+  font-family: $font-base;
+  font-size: 13px;
+  font-weight: 400;
+  color: $color-secondary;
+  background: #f1f3f8;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.10);
+
+  &:hover { background: $color-border; }
+}
+
+// All states share the same container styles to prevent text jump
+.timescale-select,
+.timescale-select.ng-select-focused,
+.timescale-select.ng-select-opened {
+  min-width: 140px;
+
+  ::ng-deep .ng-select-container {
+    height: 25px !important;
+    min-height: 25px !important;
+    border: 1px solid $color-border !important;
+    border-radius: 5px !important;
+    background: $color-bg-white !important;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.10) !important;
+    cursor: pointer;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+}
+
+.timescale-select {
+  ::ng-deep .ng-value-container {
+    padding: 0 !important;
+    display: flex !important;
+    align-items: stretch !important;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  ::ng-deep .ng-value {
+    display: flex !important;
+    align-items: stretch !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: none !important;
+  }
+
+  // Hide search input (searchable=false but input still renders)
+  ::ng-deep .ng-input {
+    height: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+
+  ::ng-deep .ng-arrow-wrapper {
+    width: 22px;
+    padding-right: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  ::ng-deep .ng-arrow {
+    border-color: $color-brand-blue transparent transparent !important;
+  }
+
+  // Dropdown panel
+  ::ng-deep .ng-dropdown-panel {
+    margin-top: 4px;
+    border: 1px solid $color-border !important;
+    border-radius: 8px !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.10) !important;
+    overflow: hidden;
+  }
+
+  ::ng-deep .ng-option {
+    height: 32px !important;
+    line-height: 32px !important;
+    padding: 0 14px !important;
+    font-family: $font-base !important;
+    font-size: 13px !important;
+    color: $color-heading !important;
+
+    &.ng-option-selected,
+    &.ng-option-selected.ng-option-marked {
+      background: transparent !important;
+      color: $color-brand-primary !important;
+      font-weight: 500 !important;
+    }
+
+    &.ng-option-marked:not(.ng-option-selected) {
+      background: $color-bg-hover !important;
+      color: $color-heading !important;
+    }
+  }
+}
+
+// Label template elements (rendered inside ng-select but scoped to this component)
+.ts-static-label {
+  padding: 0 8px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  font-family: $font-base;
+  font-size: 13px;
+  font-weight: 400;
+  color: $color-secondary;
+  background: rgba(241, 243, 248, 0.75);
+  border-right: 1px solid $color-border;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ts-selected-value {
+  padding: 0 6px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  font-family: $font-base;
+  font-size: 13px;
+  font-weight: 500;
+  color: $color-brand-primary;
+  white-space: nowrap;
+}
